@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cătălin</title>
-<meta name="description" content="Cătălin: ETL developer from Moldova and founder of Morcatt Labs. I automate anything that repeats.">
+<meta name="description" content="Cătălin: ETL developer, SysAdmin, SecOps and full-stack, from Moldova. Founder of Morcatt Labs. I build systems that run themselves.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=Sora:wght@400;600;700;800&family=VT323&display=swap">
 <style>
@@ -102,7 +102,7 @@ a { color: inherit; }
 <main class="stage">
   <header class="intro">
     <h1>Cătălin</h1>
-    <p>I automate anything that repeats.</p>
+    <p>I build systems that run themselves.</p>
   </header>
 
   <div class="rig" id="rig">
@@ -148,23 +148,26 @@ a { color: inherit; }
 
 <script>
 (function () {
-  const CHANNELS = [
-    { name: "HELLO", title: "Cătălin", lines: ["ETL developer from Moldova.", "Founder of Morcatt Labs.", "Pick a tape, or change the channel."] },
-    { name: "WORK", title: "5+ years in document data", list: ["500+ PDF-to-XML templates", "German, Slavic languages, Chinese", "ZUGFeRD and XRechnung", "Regex rules and Schematron"] },
-    { name: "PRODUCTS", title: "Cattport", lines: ["Docker services and links, right in the Synology DSM menu.", "Public beta, open source under GPLv3."], link: ["github.com/morcatt-labs/cattport", "https://github.com/morcatt-labs/cattport"] },
-    { name: "LIFE", title: "Off the clock", list: ["Zigbee home automation", "My own server, with Docker", "Surveillance camera installs"] },
-    { name: "CONTACT", title: "Let's talk", lines: ["Product ideas, applications and AI.", "catmoroshan@gmail.com"] }
+  /* The fresh copy comes from profile.yml in morcatt/morcatt (tv.json); this one is the fallback. */
+  let CHANNELS = [
+    {"name": "HELLO", "title": "Cătălin", "lines": ["ETL, SysAdmin, SecOps and full-stack, from Moldova.", "Founder of Morcatt Labs.", "Pick a tape, or change the channel."]},
+    {"name": "WORK", "title": "5+ years in document data", "list": ["2,400+ PDF-to-XML templates", "About 1,300 client companies", "ZUGFeRD, XRechnung and Peppol", "Regex rules and Schematron"]},
+    {"name": "PRODUCTS", "title": "Morcatt Labs", "list": ["Cattport · live", "Perestroika · live", "CattSEO · live", "Cattdeck · beta"], "link": ["github.com/morcatt-labs", "https://github.com/morcatt-labs"]},
+    {"name": "LIFE", "title": "Off the clock", "list": ["Zigbee home automation", "My own server, with Docker", "Surveillance camera installs"]},
+    {"name": "CONTACT", "title": "Let's talk", "lines": ["Data, SysAdmin, SecOps or full-stack roles.", "catmoroshan@gmail.com"]}
   ];
-  const TAPES = [
-    { label: "First money", title: "First money", text: "Cleaning yards and washing cars and fences for wealthy families." },
-    { label: "PC repair", title: "PC repair", text: "Where IT started for me: fixing other people's computers." },
-    { label: "Print + logos", title: "Print and logos", text: "Printing and logo design. I still care about how things look." },
-    { label: "First sites", title: "Sites and apps", text: "WordPress sites, then university apps." },
-    { label: "Callback tech", title: "Callback technician", text: "Working with customers as a callback technician at a telecom company." },
-    { label: "8 years of study", title: "8 years of study", text: "College and university: database administration and applied informatics." },
-    { label: "500+ templates", title: "500+ templates", text: "PDF-to-XML extraction templates, each one built around a client's documents." },
-    { label: "Cattport", title: "Cattport", text: "A public beta from Morcatt Labs, in every language DSM supports plus Romanian." },
-    { label: "Blank", title: "Blank tape", text: "This one is still being recorded." }
+  let TAPES = [
+    {"label": "First money", "title": "First money", "text": "Cleaning yards and washing cars and fences for wealthy families."},
+    {"label": "PC repair", "title": "PC repair", "text": "Where IT started for me: fixing other people's computers."},
+    {"label": "Print + logos", "title": "Print and logos", "text": "Printing and logo design. I still care about how things look."},
+    {"label": "First sites", "title": "Sites and apps", "text": "WordPress sites, then university apps."},
+    {"label": "Callback tech", "title": "Callback technician", "text": "Working with customers as a callback technician at Moldtelecom."},
+    {"label": "NEO chatbot", "title": "NEO", "text": "The AI chatbot on the Moldtelecom website: about 1,000 conversations in its first month."},
+    {"label": "8 years of study", "title": "8 years of study", "text": "College and university: database administration and applied informatics. Thesis graded 10 of 10."},
+    {"label": "2,400+ templates", "title": "2,400+ templates", "text": "PDF-to-XML extraction templates for about 1,300 client companies."},
+    {"label": "Smart dictionary", "title": "Smart dictionary", "text": "Helps foreign students learn Romanian at the State University of Moldova: meanings, stress marks and pronunciation."},
+    {"label": "Cattport", "title": "Cattport", "text": "Version 1.0.0, live and open source, in every language DSM supports plus Romanian."},
+    {"label": "Blank", "title": "Blank tape", "text": "This one is still being recorded."}
   ];
   const $ = (id) => document.getElementById(id);
   const root = document.documentElement;
@@ -402,6 +405,20 @@ a { color: inherit; }
     $("sound").textContent = next ? "Sound on" : "Sound off";
     staticSound(120);
   });
+
+  /* ---------- the newest channels and tapes, straight from the profile ---------- */
+  fetch("https://raw.githubusercontent.com/morcatt/morcatt/main/tv.json", { cache: "no-cache" })
+    .then((response) => response.ok ? response.json() : null)
+    .then((fresh) => {
+      if (!fresh || !Array.isArray(fresh.channels) || !fresh.channels.length || !Array.isArray(fresh.tapes)) return;
+      CHANNELS = fresh.channels; TAPES = fresh.tapes;
+      $("tapes").textContent = ""; buildTapes();
+      channel = Math.min(channel, CHANNELS.length - 1);
+      if (tapeIndex >= TAPES.length) tapeIndex = -1;
+      markTape();
+      if (on && !busy && tapeIndex < 0) showChannel();
+    })
+    .catch(() => { /* the copy in this page is used */ });
 
   addEventListener("resize", sizeDust);
   buildTapes();
